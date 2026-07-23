@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindForge AI — Turn imagination into action</title>
+<meta name="description" content="MindForge AI turns your idea into a real, structured project blueprint — problem, solution, roadmap, requirements, and a mission checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BACKGROUND FX ============ -->
+<div class="bg-fx" aria-hidden="true">
+  <canvas id="emberCanvas"></canvas>
+  <div class="bg-glow bg-glow--one"></div>
+  <div class="bg-glow bg-glow--two"></div>
+</div>
+
+<!-- ============ SKIP LINK ============ -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="siteNav">
+  <div class="nav__inner">
+    <a href="#top" class="nav__brand" data-nav-link>
+      <span class="nav__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26">
+          <path d="M16 2 L20 12 L30 14 L21 20 L23 30 L16 24 L9 30 L11 20 L2 14 L12 12 Z" fill="url(#markGrad)"/>
+          <defs>
+            <linearGradient id="markGrad" x1="0" y1="0" x2="32" y2="32">
+              <stop offset="0%" stop-color="var(--ember-400)"/>
+              <stop offset="100%" stop-color="var(--ember-600)"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="nav__word">Mind<b>Forge</b></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#top" data-nav-link>Home</a>
+      <a href="#forge" data-nav-link>Forge</a>
+      <a href="#vault" data-nav-link>Idea Vault</a>
+      <a href="#how" data-nav-link>How It Works</a>
+      <a href="#about" data-nav-link>About</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+      <a href="#forge" class="btn btn--primary btn--small" data-nav-link>Forge an Idea</a>
+      <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#top" data-nav-link>Home</a>
+    <a href="#forge" data-nav-link>Forge</a>
+    <a href="#vault" data-nav-link>Idea Vault</a>
+    <a href="#how" data-nav-link>How It Works</a>
+    <a href="#about" data-nav-link>About</a>
+  </div>
+</header>
+
+<main id="main">
+
+<div id="top"></div>
+
+<!-- ============ HERO / FORGE ============ -->
+<section class="hero" id="forge">
+  <div class="hero__inner">
+    <p class="eyebrow">MindForge AI &middot; idea-to-blueprint engine</p>
+    <h1 class="hero__title">
+      Your imagination is the beginning.<br>
+      <span class="text-ember">Let's build the rest.</span>
+    </h1>
+    <p class="hero__subtitle">
+      Turn a simple thought, problem, dream, or crazy invention into a clear plan you can actually build.
+    </p>
+
+    <div class="crucible" id="crucible">
+      <div class="crucible__glow" aria-hidden="true"></div>
+      <label for="ideaInput" class="sr-only">Describe your idea</label>
+      <textarea
+        id="ideaInput"
+        class="crucible__input"
+        placeholder="Tell me your idea, problem, dream, or crazy invention..."
+        maxlength="600"
+        rows="3"
+        aria-describedby="charCount ideaError"
+      ></textarea>
+
+      <div class="crucible__footer">
+        <span class="crucible__hint"><kbd id="modKey">Ctrl</kbd> + <kbd>Enter</kbd> to Forge</span>
+        <span class="crucible__count" id="charCount">0 / 600</span>
+      </div>
+
+      <p class="idea-error" id="ideaError" role="alert" aria-live="assertive"></p>
+    </div>
+
+    <div class="chip-row" id="chipRow" aria-label="Idea starters">
+      <button class="chip" type="button" data-idea="I want to build a robot that helps people with everyday tasks.">Build a Robot</button>
+      <button class="chip" type="button" data-idea="I want to create a website that helps people find and support local businesses.">Create a Website</button>
+      <button class="chip" type="button" data-idea="I want to start a small business that solves a problem people deal with every day.">Start a Business</button>
+      <button class="chip" type="button" data-idea="I want to solve the problem of food going to waste in my community.">Solve a Problem</button>
+      <button class="chip" type="button" data-idea="I want to run a science experiment about how plants respond to different light colors.">Science Project</button>
+      <button class="chip" type="button" data-idea="I want to invent something new using recycled materials that nobody has made before.">Invent Something</button>
+      <button class="chip" type="button" data-idea="I want to learn a new skill and build something real while I practice it.">Learn a Skill</button>
+    </div>
+
+    <div class="hero__actions">
+      <button class="btn btn--primary btn--large" id="forgeBtn" type="button">
+        <span>Forge My Idea</span>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M10 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn btn--ghost btn--large" id="surpriseBtn" type="button">
+        <span aria-hidden="true">&#10024;</span> Surprise Me
+      </button>
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true"><span></span></div>
+</section>
+
+<!-- ============ LOADING OVERLAY ============ -->
+<div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" hidden>
+  <div class="loading-forge">
+    <div class="loading-spark"></div>
+    <p class="loading-msg" id="loadingMsg">Understanding your idea...</p>
+    <div class="loading-bar"><span id="loadingBar"></span></div>
+  </div>
+</div>
+
+<!-- ============ BLUEPRINT ============ -->
+<section class="blueprint" id="blueprint" hidden aria-labelledby="blueprintTitle">
+
+  <div class="section-wrap blueprint__head">
+    <p class="eyebrow">Your reality blueprint</p>
+    <h2 id="blueprintTitle">Idea → Plan</h2>
+
+    <div class="idea-recap glass">
+      <span class="idea-recap__label">Your idea</span>
+      <p class="idea-recap__text" id="recapIdea"></p>
+      <div class="idea-recap__actions">
+        <button class="btn btn--ghost btn--small" id="editIdeaBtn" type="button">Edit Idea</button>
+      </div>
+    </div>
+
+    <div class="stat-row" id="statRow">
+      <div class="stat-card">
+        <span class="stat-card__label">Category</span>
+        <span class="stat-card__value" id="statCategory">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Innovation</span>
+        <span class="stat-card__value stat-card__value--num" id="statInnovation">0</span>
+        <div class="stat-card__bar"><span id="barInnovation"></span></div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Impact</span>
+        <span class="stat-card__value stat-card__value--num" id="statImpact">0</span>
+        <div class="stat-card__bar"><span id="barImpact"></span></div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Difficulty</span>
+        <span class="stat-card__value" id="statDifficulty">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Est. Time</span>
+        <span class="stat-card__value" id="statTime">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Idea overview -->
+  <div class="section-wrap">
+    <div class="card glass card--wide reveal">
+      <h3>The Idea</h3>
+      <p id="ideaOverviewText"></p>
+      <h4 class="card__sub">What makes this interesting?</h4>
+      <p id="ideaInterestText"></p>
+    </div>
+  </div>
+
+  <!-- Problem -->
+  <div class="section-wrap">
+    <div class="card glass reveal">
+      <span class="card__eyebrow">01</span>
+      <h3>The Problem</h3>
+      <p id="problemText"></p>
+    </div>
+  </div>
+
+  <!-- Solution flow -->
+  <div class="section-wrap">
+    <h3 class="section-title">The Solution</h3>
+    <p class="section-desc" id="solutionText"></p>
+    <div class="flow" id="solutionFlow">
+      <div class="flow__step reveal"><span>Problem</span></div>
+      <div class="flow__arrow" aria-hidden="true">→</div>
+      <div class="flow__step reveal"><span>Idea</span></div>
+      <div class="flow__arrow" aria-hidden="true">→</div>
+      <div class="flow__step reveal"><span>Technology</span></div>
+      <div class="flow__arrow" aria-hidden="true">→</div>
+      <div class="flow__step reveal"><span>Solution</span></div>
+      <div class="flow__arrow" aria-hidden="true">→</div>
+      <div class="flow__step flow__step--ember reveal"><span>Impact</span></div>
+    </div>
+  </div>
+
+  <!-- Who it helps -->
+  <div class="section-wrap">
+    <h3 class="section-title">Who Benefits?</h3>
+    <div class="pill-grid" id="beneficiaryGrid"></div>
+  </div>
+
+  <!-- Build requirements -->
+  <div class="section-wrap">
+    <h3 class="section-title">What You Need</h3>
+    <div class="req-grid" id="reqGrid"></div>
+  </div>
+
+  <!-- Roadmap -->
+  <div class="section-wrap">
+    <h3 class="section-title">Your Roadmap</h3>
+    <ol class="roadmap" id="roadmapList"></ol>
+  </div>
+
+  <!-- Progress -->
+  <div class="section-wrap">
+    <div class="progress-card glass">
+      <div class="progress-card__head">
+        <h3>Project Progress</h3>
+        <span class="progress-card__pct" id="progressPct">0% Complete</span>
+      </div>
+      <div class="progress-track"><span id="progressFill"></span></div>
+      <p class="progress-card__msg" id="progressMsg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Think ahead -->
+  <div class="section-wrap">
+    <h3 class="section-title">What Could Go Wrong?</h3>
+    <div class="challenge-grid" id="challengeGrid"></div>
+  </div>
+
+  <!-- Creative boost -->
+  <div class="section-wrap">
+    <h3 class="section-title">Push Your Idea Further</h3>
+    <div class="level-tabs" id="levelTabs" role="tablist" aria-label="Idea evolution levels">
+      <button class="level-tab is-active" role="tab" aria-selected="true" data-level="0" type="button">01 · Original</button>
+      <button class="level-tab" role="tab" aria-selected="false" data-level="1" type="button">02 · Smarter</button>
+      <button class="level-tab" role="tab" aria-selected="false" data-level="2" type="button">03 · Bigger</button>
+      <button class="level-tab" role="tab" aria-selected="false" data-level="3" type="button">04 · Future Vision</button>
+    </div>
+    <div class="level-panel glass" id="levelPanel" role="tabpanel"></div>
+  </div>
+
+  <!-- What if -->
+  <div class="section-wrap">
+    <div class="whatif glass">
+      <h3>What If We Went Further?</h3>
+      <button class="btn btn--primary" id="whatIfBtn" type="button">What If We Went Further?</button>
+      <div class="whatif__grid" id="whatIfGrid"></div>
+    </div>
+  </div>
+
+  <!-- Reality check -->
+  <div class="section-wrap">
+    <h3 class="section-title">Reality Check</h3>
+    <div class="gauge-grid" id="gaugeGrid"></div>
+    <p class="fineprint">These are preliminary estimates based on your idea and are meant to help with planning.</p>
+  </div>
+
+  <!-- Mission checklist -->
+  <div class="section-wrap">
+    <div class="mission glass">
+      <div class="mission__head">
+        <h3>Your Mission</h3>
+      </div>
+      <ul class="mission-list" id="missionList"></ul>
+      <form class="mission-add" id="missionAddForm">
+        <label for="missionAddInput" class="sr-only">Add a task</label>
+        <input type="text" id="missionAddInput" placeholder="Add your own task..." maxlength="120">
+        <button class="btn btn--primary btn--small" type="submit">Add Task</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="section-wrap blueprint__actions">
+    <button class="btn btn--primary" id="saveProjectBtn" type="button">Save to Idea Vault</button>
+    <button class="btn btn--ghost" id="downloadBtn" type="button">Download Blueprint</button>
+    <button class="btn btn--ghost" id="shareBtn" type="button">Share My Idea</button>
+    <button class="btn btn--ghost" id="backToVaultBtn" type="button">Back to Idea Vault</button>
+  </div>
+</section>
+
+<!-- ============ IDEA VAULT ============ -->
+<section class="vault" id="vault" aria-labelledby="vaultTitle">
+  <div class="section-wrap">
+    <p class="eyebrow">Saved projects</p>
+    <h2 id="vaultTitle">Your Idea Vault</h2>
+
+    <div class="vault__toolbar">
+      <label for="vaultSearch" class="sr-only">Search saved projects</label>
+      <input type="search" id="vaultSearch" placeholder="Search your vault...">
+    </div>
+
+    <div class="vault-grid" id="vaultGrid"></div>
+
+    <div class="vault-empty" id="vaultEmpty" hidden>
+      <p class="vault-empty__title">Your Vault is empty.</p>
+      <p class="vault-empty__sub">Every great creation starts with an idea. Forge your first one.</p>
+      <a href="#forge" class="btn btn--primary" data-nav-link>Forge an Idea →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="how" id="how" aria-labelledby="howTitle">
+  <div class="section-wrap">
+    <p class="eyebrow">The process</p>
+    <h2 id="howTitle">How It Works</h2>
+    <div class="how-grid">
+      <div class="how-card glass reveal">
+        <span class="how-card__num">01</span>
+        <h3>Share Your Idea</h3>
+        <p>Tell MindForge what you're thinking — a thought, a problem, or a wild invention.</p>
+      </div>
+      <div class="how-card glass reveal">
+        <span class="how-card__num">02</span>
+        <h3>Forge Your Blueprint</h3>
+        <p>Your idea becomes a structured project plan: problem, solution, requirements, roadmap.</p>
+      </div>
+      <div class="how-card glass reveal">
+        <span class="how-card__num">03</span>
+        <h3>Make It Real</h3>
+        <p>Follow the roadmap, check off tasks, and start building the real thing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about" aria-labelledby="aboutTitle">
+  <div class="section-wrap about__inner">
+    <p class="eyebrow">Why MindForge exists</p>
+    <h2 id="aboutTitle">Ideas shouldn't stay trapped in your head.</h2>
+    <p>
+      MindForge was built around a simple belief: whether you're a student, inventor, developer,
+      entrepreneur, or simply someone with a crazy idea, the hardest part is rarely the idea itself —
+      it's turning it into a plan you can actually start. MindForge takes the raw material of your
+      thought and forges it into something you can build, step by step.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="section-wrap footer__inner">
+    <div class="footer__brand">
+      <span class="nav__word">Mind<b>Forge</b></span>
+      <p>Turn imagination into action.</p>
+    </div>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#top" data-nav-link>Home</a>
+      <a href="#forge" data-nav-link>Forge</a>
+      <a href="#vault" data-nav-link>Idea Vault</a>
+      <a href="#how" data-nav-link>How It Works</a>
+      <a href="#about" data-nav-link>About</a>
+    </nav>
+    <p class="footer__built">Built with HTML, CSS &amp; JavaScript</p>
+  </div>
+</footer>
+
+<!-- ============ TOASTS ============ -->
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+<template id="confettiPieceTpl"><span class="confetti-piece"></span></template>
+
+<script src="script.js"></script>
+</body>
+</html>
