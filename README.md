@@ -83,4 +83,4 @@ Built with modern, widely-supported browser features: `IntersectionObserver`, th
 
 ## License
 
-Free to use, modify, and extend.
+This is not free to use. This is only authorized for the original developer to use this.
